@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: Spring-Data-JPA-Homework
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring_jpa
+    username: postgres
+    password: keat6951
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

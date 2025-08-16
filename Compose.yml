@@ -1,0 +1,37 @@
+services:
+  homework-db:
+    image: postgres
+    container_name: homework_db_container
+    restart: unless-stopped
+    volumes:
+      - homework_db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  homework-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: homework_api_container
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://homework-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+    depends_on:
+      homework-db:
+        condition: service_healthy
+
+volumes:
+  homework_db_data:
